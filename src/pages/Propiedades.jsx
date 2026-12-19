@@ -3,7 +3,8 @@ import { useSearchParams } from 'react-router-dom'
 import Eyebrow from '../components/Eyebrow.jsx'
 import PropertyCard from '../components/PropertyCard.jsx'
 import { propertiesPage } from '../data/content.js'
-import { properties, propertyTypes } from '../data/properties.js'
+import { propertyTypes } from '../data/properties.js'
+import { useProperties } from '../data/useProperties.js'
 
 const operations = [
   { value: 'Todas', label: 'Todas' },
@@ -13,6 +14,7 @@ const operations = [
 
 export default function Propiedades() {
   const [params, setParams] = useSearchParams()
+  const { properties, loading, error } = useProperties()
   const op = params.get('op') || 'Todas'
   const type = params.get('tipo') || 'Todos'
 
@@ -28,7 +30,7 @@ export default function Propiedades() {
       properties.filter(
         (p) => (op === 'Todas' || p.operation === op) && (type === 'Todos' || p.type === type),
       ),
-    [op, type],
+    [properties, op, type],
   )
 
   return (
@@ -61,17 +63,23 @@ export default function Propiedades() {
           </label>
         </div>
 
-        <p className="count">
-          {filtered.length} {filtered.length === 1 ? 'propiedad disponible' : 'propiedades disponibles'}
-        </p>
-        {filtered.length ? (
-          <div className="grid">
-            {filtered.map((p) => (
-              <PropertyCard key={p.id} p={p} />
-            ))}
-          </div>
-        ) : (
-          <p className="empty">No hay propiedades con esos filtros.</p>
+        {loading && <p className="count">Cargando propiedades…</p>}
+        {error && <p className="empty">No pudimos cargar las propiedades. Probá de nuevo en un momento.</p>}
+        {!loading && !error && (
+          <>
+            <p className="count">
+              {filtered.length} {filtered.length === 1 ? 'propiedad disponible' : 'propiedades disponibles'}
+            </p>
+            {filtered.length ? (
+              <div className="grid">
+                {filtered.map((p) => (
+                  <PropertyCard key={p.id} p={p} />
+                ))}
+              </div>
+            ) : (
+              <p className="empty">No hay propiedades con esos filtros.</p>
+            )}
+          </>
         )}
       </div>
     </section>

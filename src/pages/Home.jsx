@@ -6,10 +6,16 @@ import Icon from '../design-system/Icon.jsx'
 import Media from '../components/Media.jsx'
 import PropertyCard from '../components/PropertyCard.jsx'
 import { home, site, TASAR_PATH } from '../data/content.js'
-import { properties, propertyTypes } from '../data/properties.js'
+import { propertyTypes } from '../data/properties.js'
+import { useProperties } from '../data/useProperties.js'
 
 export default function Home() {
   const navigate = useNavigate()
+  const { properties, loading, error } = useProperties()
+  // Destacadas; si ninguna está marcada, se muestran las más recientes.
+  const featuredList = properties.some((p) => p.featured)
+    ? properties.filter((p) => p.featured).slice(0, 3)
+    : properties.slice(0, 3)
   const [op, setOp] = useState('Venta')
   const [type, setType] = useState('Todos')
 
@@ -65,9 +71,14 @@ export default function Home() {
           <div className="hero__visual">
             <Media src={hero.image} alt="Frente de la oficina" label="Foto de la oficina" className="hero__img" />
             <Link to="/propiedades" className="hero__card">
-              <strong>{hero.card.title}</strong>
-              <span>{hero.card.text}</span>
-              <em>Ver listado <Icon name="arrow-right" size="sm" /></em>
+              <span className="icon-badge icon-badge--soft icon-badge--lg">
+                <Icon name="building" size="md" />
+              </span>
+              <span className="hero__card-text">
+                <strong>{hero.card.title}</strong>
+                <span>{hero.card.text}</span>
+                <em>Ver listado <Icon name="arrow-right" size="sm" /></em>
+              </span>
             </Link>
           </div>
         </div>
@@ -82,8 +93,13 @@ export default function Home() {
             </div>
             <Link to="/propiedades" className="link-arrow">Ver todo el listado <Icon name="arrow-right" size="sm" /></Link>
           </div>
+          {loading && <p className="empty">Cargando propiedades…</p>}
+          {error && <p className="empty">No pudimos cargar las propiedades. Probá de nuevo en un momento.</p>}
+          {!loading && !error && featuredList.length === 0 && (
+            <p className="empty">Muy pronto vamos a publicar nuevas propiedades.</p>
+          )}
           <div className="grid">
-            {properties.filter((p) => p.featured).map((p) => (
+            {featuredList.map((p) => (
               <PropertyCard key={p.id} p={p} />
             ))}
           </div>

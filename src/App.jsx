@@ -2,6 +2,9 @@ import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
+import AdminGate from './admin/AdminGate.jsx'
+import AdminPropiedades from './pages/admin/AdminPropiedades.jsx'
+import AdminPropiedadForm from './pages/admin/AdminPropiedadForm.jsx'
 import { TASAR_PATH } from './data/content.js'
 import Home from './pages/Home.jsx'
 import Propiedades from './pages/Propiedades.jsx'
@@ -30,6 +33,11 @@ export default function App() {
           <Route path="/nosotros" element={<Nosotros />} />
           <Route path={TASAR_PATH} element={<Contacto />} />
           <Route path="/contacto" element={<Navigate to={TASAR_PATH} replace />} />
+          <Route path="/admin" element={<AdminGate />}>
+            <Route index element={<AdminPropiedades />} />
+            <Route path="nueva" element={<AdminPropiedadForm />} />
+            <Route path="editar/:id" element={<AdminPropiedadForm />} />
+          </Route>
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

@@ -39,6 +39,7 @@ export default function Footer() {
       <div className="container footer__legal">
         <span>© {new Date().getFullYear()} {site.name} {site.tagline}. Todos los derechos reservados.</span>
         <span>{site.license}</span>
+        <Link to="/admin" className="footer__admin">Administración</Link>
       </div>
     </footer>
   )

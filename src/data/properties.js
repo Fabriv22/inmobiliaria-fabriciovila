@@ -1,5 +1,5 @@
-// Propiedades cargadas desde el video (se veían 27 en el listado, acá están las que se leían completas).
-// Para agregar más, copiá un bloque y cambiá el id. `image` apunta a un archivo en public/img.
+// Propiedades de ejemplo: solo sirven para cargar la base la primera vez
+// (botón "Cargar propiedades de ejemplo" en /admin). Las propiedades reales viven en Firestore.
 // price: 0 muestra "Consultar".
 
 export const propertyTypes = [
@@ -11,7 +11,7 @@ export const propertyTypes = [
   'Lote/Terreno',
 ]
 
-export const properties = [
+export const seedProperties = [
   {
     id: 1,
     featured: true,

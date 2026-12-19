@@ -18,6 +18,8 @@
   --card: #fffdf9;         /* tarjetas */
   --line: #e4dfd2;         /* bordes y divisores */
   --muted: #5f6f6c;        /* texto secundario */
+  --danger: #a4402f;       /* errores y acciones destructivas */
+  --danger-bg: #f7e6e2;    /* fondo suave de acciones destructivas */
 
   /* ---- Tipografía ---- */
   --serif: 'Lora', Georgia, serif;                 /* títulos y precios */

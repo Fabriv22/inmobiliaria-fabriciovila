@@ -2,11 +2,20 @@ import { Link, useParams } from 'react-router-dom'
 import Media from '../components/Media.jsx'
 import Icon from '../design-system/Icon.jsx'
 import { site } from '../data/content.js'
-import { formatPrice, properties, typeIcon } from '../data/properties.js'
+import { formatPrice, typeIcon } from '../data/properties.js'
+import { useProperty } from '../data/useProperties.js'
 
 export default function PropiedadDetalle() {
   const { id } = useParams()
-  const p = properties.find((x) => String(x.id) === id)
+  const { property: p, loading } = useProperty(id)
+
+  if (loading) {
+    return (
+      <section className="section page-head">
+        <div className="container"><p className="empty">Cargando…</p></div>
+      </section>
+    )
+  }
 
   if (!p) {
     return (
@@ -57,6 +66,7 @@ export default function PropiedadDetalle() {
                 ))}
               </dl>
             )}
+            {p.description && <p className="lead detail__text">{p.description}</p>}
             <div className="actions">
               <a
                 className="btn btn--dark"

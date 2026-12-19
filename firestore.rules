@@ -1,0 +1,19 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Solo estas cuentas de Google (con email verificado) administran el sitio.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['fabricio005mc@gmail.com'];
+    }
+
+    match /properties/{id} {
+      // El público solo ve las propiedades visibles; el administrador ve todas.
+      allow read: if resource.data.visible == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

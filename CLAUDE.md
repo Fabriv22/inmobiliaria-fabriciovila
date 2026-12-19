@@ -11,13 +11,13 @@ Sitio inmobiliario en React (Vite + react-router-dom con `HashRouter`). Páginas
 
 - Repo: https://github.com/Fabriv22/inmobiliaria-fabriciovila (rama `main`), solo para versionar el código.
 - El sitio se publica en **Firebase Hosting** con dominio propio: `firebase.json` (carpeta `dist`) y `npm run deploy`. No se usa GitHub Pages ni GitHub Actions para publicar.
-- Las propiedades se van a guardar en **Firebase (Firestore)**. Hoy son datos provisorios en `src/data/properties.js`; cuando se migren, la lectura de datos va en un solo lugar (un módulo de datos), no dentro de los componentes.
+- Las propiedades se guardan en **Firebase (Firestore)** y se administran desde `/#/admin` (ver "Administración").
 - El router es `HashRouter` por ahora. Con Firebase Hosting ya hay reescritura a `index.html`, así que se puede pasar a `BrowserRouter` para tener URLs limpias.
 
 ## Dónde vive cada cosa
 
 - Textos, datos de contacto y menú: `src/data/content.js`
-- Propiedades: `src/data/properties.js`
+- Propiedades: viven en Firestore (colección `properties`). Se leen y escriben solo desde `src/data/propertiesService.js` (hooks en `useProperties.js`); los componentes nunca importan Firestore directo. `src/data/properties.js` solo guarda tipos, formato de precio y los ejemplos de la carga inicial.
 - Estilo (tokens), íconos y componente `Icon`: `src/design-system/`
 - Estilos de componentes y páginas: `src/styles.css`
 - Imágenes del cliente: `public/img` (mientras una imagen sea `null` se muestra un espacio reservado)
@@ -56,6 +56,15 @@ El estilo del sitio sale de `src/design-system/tokens.css`. Toda decisión visua
 - Los íconos son decorativos por defecto (`aria-hidden`). Si un enlace o botón tiene solo ícono, ponerle `aria-label` al enlace o botón.
 - Contenedores de ícono: `icon-badge` con `--gold`, `--ink` o `--soft` (y `--lg` para el tamaño grande).
 - Íconos por tipo de propiedad: función `typeIcon` en `properties.js`.
+
+## Administración de propiedades
+
+- Panel en `/#/admin` (`src/admin/`, `src/pages/admin/`): ingreso con Google, listado, alta, edición, ocultar/mostrar y eliminar. No está en el menú; hay un enlace discreto "Administración" en el pie.
+- Quién administra: la lista `ADMIN_EMAILS` en `src/firebase/config.js` (solo UI) y la función `isAdmin()` de `firestore.rules` (el control real). **Las dos listas deben coincidir.** Hoy: fabricio005mc@gmail.com.
+- Reglas: el público solo lee propiedades con `visible == true`; solo el administrador escribe. Por eso la consulta pública filtra por `visible` (`listPublic`). "Ocultar" es `visible: false`, no borra.
+- Las fotos se reducen en el navegador y se guardan como imagen dentro del documento (límite de 1 MiB). No se usa Firebase Storage porque exige plan Blaze; si se activa, mover las fotos ahí.
+- Al cambiar `firestore.rules`, publicar con `npm run deploy` (incluye hosting y reglas).
+- Si se conecta un dominio propio, agregarlo en Firebase → Authentication → Settings → Authorized domains, o el ingreso con Google falla.
 
 ## Convenciones
 
