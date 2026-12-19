@@ -9,9 +9,10 @@ Sitio inmobiliario en React (Vite + react-router-dom con `HashRouter`). Páginas
 
 ## Publicación
 
-- Repo: https://github.com/Fabriv22/inmobiliaria-fabriciovila (rama `main`).
-- Cada push a `main` publica en GitHub Pages con `.github/workflows/deploy.yml`. La ruta base (`VITE_BASE`) la define ese flujo; si se pasa a dominio propio, cambiarla a `/`.
-- El router es `HashRouter` a propósito: GitHub Pages no soporta rutas del lado del cliente sin él.
+- Repo: https://github.com/Fabriv22/inmobiliaria-fabriciovila (rama `main`), solo para versionar el código.
+- El sitio se publica en **Firebase Hosting** con dominio propio: `firebase.json` (carpeta `dist`) y `npm run deploy`. No se usa GitHub Pages ni GitHub Actions para publicar.
+- Las propiedades se van a guardar en **Firebase (Firestore)**. Hoy son datos provisorios en `src/data/properties.js`; cuando se migren, la lectura de datos va en un solo lugar (un módulo de datos), no dentro de los componentes.
+- El router es `HashRouter` por ahora. Con Firebase Hosting ya hay reescritura a `index.html`, así que se puede pasar a `BrowserRouter` para tener URLs limpias.
 
 ## Dónde vive cada cosa
 
