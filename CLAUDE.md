@@ -7,6 +7,12 @@ Sitio inmobiliario en React (Vite + react-router-dom con `HashRouter`). Páginas
 - `npm run dev`: servidor de desarrollo en http://127.0.0.1:5173
 - `npm run build`: compila a `dist/`. Correrlo antes de dar un cambio por terminado.
 
+## Publicación
+
+- Repo: https://github.com/Fabriv22/inmobiliaria-fabriciovila (rama `main`).
+- Cada push a `main` publica en GitHub Pages con `.github/workflows/deploy.yml`. La ruta base (`VITE_BASE`) la define ese flujo; si se pasa a dominio propio, cambiarla a `/`.
+- El router es `HashRouter` a propósito: GitHub Pages no soporta rutas del lado del cliente sin él.
+
 ## Dónde vive cada cosa
 
 - Textos, datos de contacto y menú: `src/data/content.js`
