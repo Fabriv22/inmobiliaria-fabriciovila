@@ -1,18 +1,10 @@
 import { initializeApp } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
+import { firebaseConfig } from './project.js'
 
-// Esta configuración es pública por diseño (identifica el proyecto, no da acceso).
-// La seguridad la imponen las reglas de firestore.rules.
-const firebaseConfig = {
-  apiKey: 'AIzaSyAgoThc483xuCY0XcsflZ55PVxFFPt8psk',
-  authDomain: 'inmobiliaria-fabriciovila.firebaseapp.com',
-  projectId: 'inmobiliaria-fabriciovila',
-  storageBucket: 'inmobiliaria-fabriciovila.firebasestorage.app',
-  messagingSenderId: '916632815424',
-  appId: '1:916632815424:web:1e30dc5701cd8400991ca5',
-}
-
+// SDK completo de Firebase: solo lo usa el panel de administración (carga aparte, ver App.jsx).
+// El sitio público lee con data/propertiesService.js, que no importa este archivo.
 const app = initializeApp(firebaseConfig)
 
 export const auth = getAuth(app)

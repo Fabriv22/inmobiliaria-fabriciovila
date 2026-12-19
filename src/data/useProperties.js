@@ -1,19 +1,18 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getProperty, listAll, listPublic } from './propertiesService.js'
+import { getProperty, listPublic } from './propertiesService.js'
 
-// Lista de propiedades. `all: true` (solo administración) incluye las ocultas.
-export function useProperties({ all = false } = {}) {
+// Propiedades visibles para el sitio público. Para el panel están los hooks de admin/useAdminProperties.js.
+export function useProperties() {
   const [state, setState] = useState({ properties: [], loading: true, error: null })
 
   const load = useCallback(async () => {
     setState((s) => ({ ...s, loading: true, error: null }))
     try {
-      const properties = await (all ? listAll() : listPublic())
-      setState({ properties, loading: false, error: null })
+      setState({ properties: await listPublic(), loading: false, error: null })
     } catch (error) {
       setState({ properties: [], loading: false, error })
     }
-  }, [all])
+  }, [])
 
   useEffect(() => {
     load()

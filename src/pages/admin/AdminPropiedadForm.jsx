@@ -3,8 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import Eyebrow from '../../components/Eyebrow.jsx'
 import Icon from '../../design-system/Icon.jsx'
 import { compressImage } from '../../admin/imageUtils.js'
-import { useProperty } from '../../data/useProperties.js'
-import { createProperty, updateProperty } from '../../data/propertiesService.js'
+import { useAdminProperty } from '../../admin/useAdminProperties.js'
+import { createProperty, updateProperty } from '../../admin/adminPropertiesService.js'
 import { propertyTypes } from '../../data/properties.js'
 
 const EMPTY = {
@@ -165,7 +165,7 @@ function PropertyForm({ initial, id }) {
 
 export default function AdminPropiedadForm() {
   const { id } = useParams()
-  const { property, loading, error } = useProperty(id)
+  const { property, loading, error } = useAdminProperty(id)
 
   return (
     <section className="section page-head">

@@ -1,6 +1,5 @@
-// Propiedades de ejemplo: solo sirven para cargar la base la primera vez
-// (botón "Cargar propiedades de ejemplo" en /admin). Las propiedades reales viven en Firestore.
-// price: 0 muestra "Consultar".
+// Tipos de propiedad y formato de precio. Las propiedades viven en Firestore
+// (lectura pública en propertiesService.js; administración en admin/adminPropertiesService.js).
 
 export const propertyTypes = [
   'Casa quinta',
@@ -9,157 +8,6 @@ export const propertyTypes = [
   'Local',
   'Fondo de comercio',
   'Lote/Terreno',
-]
-
-export const seedProperties = [
-  {
-    id: 1,
-    featured: true,
-    operation: 'Venta',
-    type: 'Casa quinta',
-    title: 'Casa quinta',
-    location: '9 de Julio',
-    bedrooms: 2,
-    baths: 2,
-    price: 130000,
-    currency: 'USD',
-    image: null,
-  },
-  {
-    id: 2,
-    featured: true,
-    operation: 'Venta',
-    type: 'Departamento',
-    title: 'Departamento en Mar del Plata',
-    location: 'Mar del Plata',
-    rooms: 2,
-    bedrooms: 1,
-    baths: 1,
-    price: 68000,
-    currency: 'USD',
-    image: null,
-  },
-  {
-    id: 3,
-    featured: true,
-    operation: 'Venta',
-    type: 'Casa',
-    title: 'Casa principal y departamento',
-    location: '9 de Julio',
-    bedrooms: 2,
-    baths: 1,
-    price: 0,
-    currency: 'USD',
-    image: null,
-  },
-  {
-    id: 4,
-    operation: 'Alquiler',
-    type: 'Departamento',
-    title: 'Departamento en alquiler',
-    location: '9 de Julio',
-    rooms: 2,
-    bedrooms: 1,
-    baths: 1,
-    price: 480000,
-    currency: 'ARS',
-    image: null,
-  },
-  {
-    id: 5,
-    operation: 'Alquiler',
-    type: 'Local',
-    title: 'Amplio lote en alquiler',
-    location: 'Ciudad Nueva, 9 de Julio',
-    baths: 1,
-    area: 16000,
-    price: 0,
-    currency: 'ARS',
-    image: null,
-  },
-  {
-    id: 6,
-    operation: 'Alquiler',
-    type: 'Local',
-    title: '¡Local comercial en alquiler!',
-    location: 'Ciudad Nueva, 9 de Julio',
-    rooms: 1,
-    baths: 1,
-    area: 45,
-    price: 480000,
-    currency: 'ARS',
-    image: null,
-  },
-  {
-    id: 7,
-    operation: 'Venta',
-    type: 'Fondo de comercio',
-    title: 'Fondo de comercio - Maxikiosco y despensa',
-    location: '9 de Julio',
-    rooms: 1,
-    baths: 1,
-    price: 29800,
-    currency: 'USD',
-    image: null,
-  },
-  {
-    id: 8,
-    operation: 'Venta',
-    type: 'Fondo de comercio',
-    title: 'Fondo de comercio - Maxikiosco',
-    location: '9 de Julio',
-    rooms: 1,
-    baths: 1,
-    price: 21500,
-    currency: 'USD',
-    image: null,
-  },
-  {
-    id: 9,
-    operation: 'Venta',
-    type: 'Lote/Terreno',
-    title: '¡Oportunidad de inversión en bloque!',
-    location: '9 de Julio',
-    area: 1305,
-    price: 46000,
-    currency: 'USD',
-    image: null,
-  },
-  {
-    id: 10,
-    operation: 'Venta',
-    type: 'Lote/Terreno',
-    title: 'Lote con propiedad a reciclar en French',
-    location: 'French',
-    bedrooms: 2,
-    baths: 1,
-    area: 600,
-    price: 15000,
-    currency: 'USD',
-    image: null,
-  },
-  {
-    id: 11,
-    operation: 'Venta',
-    type: 'Lote/Terreno',
-    title: 'Excelente lote con financiación',
-    location: '9 de Julio',
-    area: 519,
-    price: 37000,
-    currency: 'USD',
-    image: null,
-  },
-  {
-    id: 12,
-    operation: 'Venta',
-    type: 'Lote/Terreno',
-    title: 'Lote',
-    location: '9 de Julio',
-    area: 368,
-    price: 20000,
-    currency: 'USD',
-    image: null,
-  },
 ]
 
 // Ícono por tipo de propiedad (se usa en el espacio de foto y en el detalle).
@@ -173,6 +21,7 @@ const TYPE_ICONS = {
 }
 export const typeIcon = (type) => TYPE_ICONS[type] || 'home'
 
+// price: 0 muestra "Consultar".
 export function formatPrice(p) {
   if (!p.price) return 'Consultar'
   const n = p.price.toLocaleString('es-AR')

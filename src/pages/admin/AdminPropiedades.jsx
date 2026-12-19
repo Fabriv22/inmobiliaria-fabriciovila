@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom'
 import Eyebrow from '../../components/Eyebrow.jsx'
 import Icon from '../../design-system/Icon.jsx'
 import { useAuth } from '../../admin/AuthContext.jsx'
-import { useProperties } from '../../data/useProperties.js'
-import { deleteProperty, seedExamples, setVisible } from '../../data/propertiesService.js'
+import { useAdminProperties } from '../../admin/useAdminProperties.js'
+import { deleteProperty, seedExamples, setVisible } from '../../admin/adminPropertiesService.js'
 import { formatPrice, typeIcon } from '../../data/properties.js'
 
 export default function AdminPropiedades() {
   const { user, signOut } = useAuth()
-  const { properties, loading, error, reload } = useProperties({ all: true })
+  const { properties, loading, error, reload } = useAdminProperties()
   const [busy, setBusy] = useState(null)
   const [message, setMessage] = useState('')
 

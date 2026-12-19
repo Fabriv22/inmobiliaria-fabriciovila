@@ -2,12 +2,21 @@ import { useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import Eyebrow from '../components/Eyebrow.jsx'
 import Icon from '../design-system/Icon.jsx'
-import { useAuth } from './AuthContext.jsx'
+import { AuthProvider, useAuth } from './AuthContext.jsx'
 import { ADMIN_EMAILS } from '../firebase/config.js'
 
 // Protege todo /admin: pide ingresar con Google y deja pasar solo a las cuentas autorizadas.
 // El control real está en firestore.rules; esto solo evita mostrar pantallas que no van a funcionar.
+// La sesión (AuthProvider) existe solo dentro de /admin, así el sitio público no carga Firebase Auth.
 export default function AdminGate() {
+  return (
+    <AuthProvider>
+      <Gate />
+    </AuthProvider>
+  )
+}
+
+function Gate() {
   const { user, loading, isAdmin, signIn, signOut } = useAuth()
   const [error, setError] = useState('')
 

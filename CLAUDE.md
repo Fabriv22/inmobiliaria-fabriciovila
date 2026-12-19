@@ -17,7 +17,7 @@ Sitio inmobiliario en React (Vite + react-router-dom con `HashRouter`). Páginas
 ## Dónde vive cada cosa
 
 - Textos, datos de contacto y menú: `src/data/content.js`
-- Propiedades: viven en Firestore (colección `properties`). Se leen y escriben solo desde `src/data/propertiesService.js` (hooks en `useProperties.js`); los componentes nunca importan Firestore directo. `src/data/properties.js` solo guarda tipos, formato de precio y los ejemplos de la carga inicial.
+- Propiedades: viven en Firestore (colección `properties`). El sitio público las lee con `src/data/propertiesService.js` (API REST, sin el SDK) y los hooks de `useProperties.js`; el panel usa `src/admin/adminPropertiesService.js` (SDK de Firebase) y `useAdminProperties.js`. Los componentes públicos nunca importan Firebase ni `firebase/config.js`. `src/data/properties.js` solo guarda tipos y formato de precio; los ejemplos de carga inicial están en `src/admin/seedProperties.js`.
 - Estilo (tokens), íconos y componente `Icon`: `src/design-system/`
 - Estilos de componentes y páginas: `src/styles.css`
 - Imágenes del cliente: `public/img` (mientras una imagen sea `null` se muestra un espacio reservado)
@@ -65,6 +65,12 @@ El estilo del sitio sale de `src/design-system/tokens.css`. Toda decisión visua
 - Las fotos se reducen en el navegador y se guardan como imagen dentro del documento (límite de 1 MiB). No se usa Firebase Storage porque exige plan Blaze; si se activa, mover las fotos ahí.
 - Al cambiar `firestore.rules`, publicar con `npm run deploy` (incluye hosting y reglas).
 - Si se conecta un dominio propio, agregarlo en Firebase → Authentication → Settings → Authorized domains, o el ingreso con Google falla.
+
+## Rendimiento
+
+- El SDK de Firebase pesa ~576 kB y solo debe cargarse en `/admin`: esas pantallas se importan con `lazy()` en `App.jsx` y la sesión (`AuthProvider`) vive dentro de `AdminGate`. No importar `firebase/*` ni `src/firebase/config.js` desde código público; para datos públicos usar `src/firebase/project.js` (solo constantes) y la API REST.
+- Carga inicial del sitio público: ~34 kB propios + ~262 kB de React (≈94 kB comprimidos). Si crece mucho, revisar con `npm run build`.
+- `vite.config.js` separa `react` y `firebase` en archivos propios para aprovechar la caché del navegador.
 
 ## Convenciones
 
